@@ -5,7 +5,6 @@ namespace Products.Business.Validation;
 
 public interface IForbiddenPhraseValidator
 {
-    /// <exception cref="Exceptions.ValidationException">Thrown when the phrase is invalid or already exists.</exception>
     Task ValidateAsync(ForbiddenPhraseRequest request, CancellationToken cancellationToken = default);
 }
 

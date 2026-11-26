@@ -5,7 +5,6 @@ using Products.DataAccess;
 
 namespace Products.Api.Errors;
 
-/// <summary>Translates exceptions thrown by lower layers into RFC 7807 problem responses.</summary>
 public sealed class GlobalExceptionHandler(
     IProblemDetailsService problemDetailsService,
     ILogger<GlobalExceptionHandler> logger) : IExceptionHandler

@@ -2,7 +2,6 @@ using Products.Business.Exceptions;
 
 namespace Products.Business.Validation;
 
-/// <summary>Collects field errors and throws a single <see cref="ValidationException"/> when any were found.</summary>
 internal sealed class ValidationErrors
 {
     private readonly Dictionary<string, List<string>> _errors = [];

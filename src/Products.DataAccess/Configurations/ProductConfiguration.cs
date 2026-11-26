@@ -11,8 +11,6 @@ internal sealed class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.ToTable("products");
         builder.HasKey(p => p.Id);
 
-        // HiLo assigns the id when the entity is added (before SaveChanges),
-        // so history entries can reference it within the same transaction.
         builder.Property(p => p.Id).HasColumnName("id").UseHiLo("products_hilo");
 
         builder.Property(p => p.Name).HasColumnName("name").HasMaxLength(20).IsRequired();

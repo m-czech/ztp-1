@@ -66,7 +66,6 @@ internal sealed class ProductService(
 
     public async Task<IReadOnlyList<ProductHistoryEntryDto>> GetHistoryAsync(int id, CancellationToken cancellationToken = default)
     {
-        // History is kept after a product is deleted, so only an id that never existed is "not found".
         var entries = await history.GetByProductIdAsync(id, cancellationToken);
         if (entries.Count == 0)
         {

@@ -7,14 +7,6 @@ using Testcontainers.PostgreSql;
 
 namespace Products.IntegrationTests.Support;
 
-/// <summary>
-/// Provides one PostgreSQL database and one in-process API host for the whole test run,
-/// and gives every scenario an empty database and fresh Refit clients.
-/// </summary>
-/// <remarks>
-/// If <see cref="ExternalDatabaseVariable"/> is set (e.g. when the tests run inside docker compose),
-/// that database is used; otherwise a throwaway PostgreSQL container is started with Testcontainers.
-/// </remarks>
 [Binding]
 public sealed class TestEnvironment(IObjectContainer container)
 {
@@ -33,7 +25,6 @@ public sealed class TestEnvironment(IObjectContainer container)
         _factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
             builder.UseSetting("ConnectionStrings:DefaultConnection", _connectionString));
 
-        // Creating a client starts the host, which applies the EF Core migrations.
         _factory.CreateClient().Dispose();
     }
 

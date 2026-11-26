@@ -2,7 +2,6 @@ using Refit;
 
 namespace Products.IntegrationTests.Support;
 
-/// <summary>Data shared between the step classes of a single scenario.</summary>
 public sealed class ScenarioState
 {
     public IApiResponse? LastResponse { get; set; }

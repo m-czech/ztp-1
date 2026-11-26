@@ -22,8 +22,8 @@ app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi(); // OpenAPI document: /openapi/v1.json
-    app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Products API v1")); // UI: /swagger
+    app.MapOpenApi();
+    app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Products API v1"));
 }
 
 app.MapControllers();
@@ -31,5 +31,4 @@ app.MapControllers();
 await app.Services.MigrateDatabaseAsync();
 await app.RunAsync();
 
-/// <summary>Exposed for integration tests (WebApplicationFactory).</summary>
 public partial class Program;

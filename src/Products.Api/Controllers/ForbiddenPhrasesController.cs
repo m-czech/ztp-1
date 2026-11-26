@@ -4,7 +4,6 @@ using Products.Business.Services;
 
 namespace Products.Api.Controllers;
 
-/// <summary>Manages the dynamic list of phrases that product names must not contain.</summary>
 [ApiController]
 [Route("api/v1/forbidden-phrases")]
 [Produces("application/json")]

@@ -2,10 +2,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Products.Api.Errors;
 
-/// <summary>
-/// Builds the 400 response for requests that cannot be bound (e.g. "quantity": 1.5 or malformed JSON).
-/// JSON paths such as "$.quantity" are reported under the plain field name, consistent with business validation errors.
-/// </summary>
 public static class InvalidModelStateResponse
 {
     private const string JsonPathPrefix = "$.";

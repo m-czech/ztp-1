@@ -13,7 +13,6 @@ public interface IProductsApi
     [Post("/api/v1/products")]
     Task<IApiResponse<ProductDetails>> CreateAsync([Body] ProductRequest request);
 
-    /// <summary>Sends the body unchanged, e.g. to post JSON that does not fit the contract.</summary>
     [Post("/api/v1/products")]
     Task<IApiResponse<ProductDetails>> CreateRawAsync([Body] HttpContent body);
 

@@ -18,7 +18,6 @@ internal static class MappingExtensions
     public static ForbiddenPhraseDto ToDto(this ForbiddenPhrase phrase) =>
         new(phrase.Id, phrase.Phrase);
 
-    /// <summary>Copies request values onto an entity. The request must already be validated.</summary>
     public static void ApplyTo(this ProductRequest request, Product product)
     {
         ProductCategoryParser.TryParse(request.Category, out var category);

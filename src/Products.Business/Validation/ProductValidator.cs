@@ -9,12 +9,6 @@ namespace Products.Business.Validation;
 
 public interface IProductValidator
 {
-    /// <summary>
-    /// Validates a product against the domain rules.
-    /// </summary>
-    /// <param name="request">Data to validate.</param>
-    /// <param name="productId">Id of the product being updated, or <c>null</c> when creating a new one.</param>
-    /// <exception cref="Exceptions.ValidationException">Thrown when any rule is violated.</exception>
     Task ValidateAsync(ProductRequest request, int? productId, CancellationToken cancellationToken = default);
 }
 

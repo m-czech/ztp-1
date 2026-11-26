@@ -21,7 +21,6 @@ internal sealed class ProductRepository(AppDbContext db) : IProductRepository
 
     public async Task AddAsync(Product product, CancellationToken cancellationToken = default)
     {
-        // AddAsync lets the HiLo generator fetch the next id block asynchronously.
         await db.Products.AddAsync(product, cancellationToken);
         await db.SaveChangesAsync(cancellationToken);
     }

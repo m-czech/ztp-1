@@ -17,7 +17,6 @@ public static class DependencyInjection
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton<ProductHistoryInterceptor>();
 
-        // The connection string is resolved lazily so hosts (e.g. integration tests) can override configuration.
         services.AddDbContext<AppDbContext>((sp, options) => options
             .UseNpgsql(GetConnectionString(sp.GetRequiredService<IConfiguration>(), connectionStringName))
             .AddInterceptors(sp.GetRequiredService<ProductHistoryInterceptor>()));

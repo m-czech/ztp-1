@@ -6,10 +6,6 @@ using Products.DataAccess.Entities;
 
 namespace Products.DataAccess.History;
 
-/// <summary>
-/// Records every change made to <see cref="Product"/> entities as <see cref="ProductHistoryEntry"/> rows.
-/// History entries are added to the same unit of work, so they are saved atomically with the product change.
-/// </summary>
 public sealed class ProductHistoryInterceptor(TimeProvider timeProvider) : SaveChangesInterceptor
 {
     public override InterceptionResult<int> SavingChanges(DbContextEventData eventData, InterceptionResult<int> result)
@@ -81,7 +77,6 @@ public sealed class ProductHistoryInterceptor(TimeProvider timeProvider) : SaveC
         NewValue = Format(newValue)
     };
 
-    // Decimals use a fixed scale so values read back from numeric(18,2) and values set from requests look the same.
     private static string? Format(object? value) => value switch
     {
         null => null,

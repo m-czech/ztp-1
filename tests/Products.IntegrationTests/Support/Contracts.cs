@@ -1,7 +1,5 @@
 namespace Products.IntegrationTests.Support;
 
-// The tests keep their own copies of the HTTP contracts, so the API is tested as a black box.
-
 public sealed record ProductRequest(string? Name, string? Category, decimal? Price, int? Quantity);
 
 public sealed record ProductSummary(int Id, string Name, decimal Price);
