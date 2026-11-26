@@ -1,0 +1,49 @@
+x-database: &database
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: password
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      <<: *database
+      POSTGRES_DB: productsdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  # docker compose up -d  ->  API on http://localhost:5120
+  api:
+    build:
+      context: .
+      target: final
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=productsdb;Username=postgres;Password=password
+    ports:
+      - "5120:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # docker compose run --rm tests
+  # Uses its own database (created by the migrations) so test runs never touch the API's data.
+  tests:
+    profiles: [tests]
+    build:
+      context: .
+      target: test
+    environment:
+      TESTS_DATABASE_CONNECTION_STRING: Host=postgres;Port=5432;Database=productsdb_tests;Username=postgres;Password=password
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
