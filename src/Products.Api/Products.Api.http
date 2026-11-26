@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:5120
+
+### List products
+GET {{baseUrl}}/api/v1/products
+
+### Create a product
+POST {{baseUrl}}/api/v1/products
+Content-Type: application/json
+
+{ "name": "Laptop1", "category": "Electronics", "price": 2999.99, "quantity": 10 }
+
+### Get product details
+GET {{baseUrl}}/api/v1/products/1
+
+### Update a product
+PUT {{baseUrl}}/api/v1/products/1
+Content-Type: application/json
+
+{ "name": "Laptop1", "category": "Electronics", "price": 2499.99, "quantity": 8 }
+
+### Invalid product (errors are reported per field)
+POST {{baseUrl}}/api/v1/products
+Content-Type: application/json
+
+{ "name": "A!", "category": "Books", "price": 1000, "quantity": -1 }
+
+### Product change history
+GET {{baseUrl}}/api/v1/products/1/history
+
+### Delete a product
+DELETE {{baseUrl}}/api/v1/products/1
+
+### List forbidden phrases
+GET {{baseUrl}}/api/v1/forbidden-phrases
+
+### Add a forbidden phrase
+POST {{baseUrl}}/api/v1/forbidden-phrases
+Content-Type: application/json
+
+{ "phrase": "scam" }
+
+### Delete a forbidden phrase
+DELETE {{baseUrl}}/api/v1/forbidden-phrases/1
